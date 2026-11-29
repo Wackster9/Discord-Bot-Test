@@ -501,6 +501,8 @@ class Front {
 		}
 
 		let calculatedAttackBuff = (numerator) / (denominator);
+		if (!calculatedAttackBuff)
+			calculatedAttackBuff = 1
 
 		numerator = 0, denominator = 0;
 
@@ -510,6 +512,8 @@ class Front {
 		}
 
 		let calculatedDefenseBuff = (numerator) / (denominator)
+		if (!calculatedDefenseBuff)
+			calculatedDefenseBuff = 1
 
 		let atkWarscore = totalAttackerArmy * (1 + totalAttackerTanks / 50) * calculatedAttackBuff;
 		let defWarscore = totalDefenderArmy * (1 + totalDefenderTanks / 50) * calculatedDefenseBuff;
