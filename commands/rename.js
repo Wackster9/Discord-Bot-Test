@@ -7,8 +7,21 @@ module.exports.interaction = async (interaction, game) => {
 	const country = game.getPlayer(interaction.user.id);
 
 	if (!country) return await interaction.editReply('You do not have a country claimed!');
-	if(parseInt(name).toString() == name)
-        return await interaction.editReply('You cannot name your country a number.');
+	if (parseInt(name).toString() == name)
+		return await interaction.editReply('You cannot name your country a number.');
+	if (game.getCountry(name))
+		return await interaction.editReply('You cannot change your name to that of another country.')
+
+	for (i = 0; i < game.fronts.length; i++) {
+		for (j = 0; j < game.fronts[i].attackers.length; j++) {
+			if (game.fronts.attackers[j] === country)
+				game.fronts.attackers[j] = name;
+		}
+		for (j = 0; j < game.fronts[i].defenders.length; j++) {
+			if (game.fronts.defenders[j] === country)
+				game.fronts.defenders[j] = name;
+		}
+	}
 	country.country = name;
 
 	const embed = new djs.EmbedBuilder()
@@ -20,7 +33,7 @@ module.exports.interaction = async (interaction, game) => {
 
 	await interaction.editReply({ embeds: [embed] });
 };
-module.exports.button = async interaction => {};
+module.exports.button = async interaction => { };
 module.exports.application_command = () => {
 	return new djs.SlashCommandBuilder()
 		.setName('rename')
