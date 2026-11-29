@@ -22,14 +22,14 @@ const LOGGED_COMMANDS = [
 	'send-money',
 	'send-tank',
 	'join-front',
-        'economic-event',
-        'cancel-event',
-        'list-events',
-        'request-loan',
-        'default-on-loan',
-        'forgive-loan',
-        'pay-debt',
-        'list-loans'
+	'economic-event',
+	'cancel-event',
+	'list-events',
+	'request-loan',
+	'default-on-loan',
+	'forgive-loan',
+	'pay-debt',
+	'list-loans'
 ];
 async function logBotMessage(interaction, message, action) {
 	if (!BOT_LOG_CHANNEL_ID || BOT_LOG_CHANNEL_ID === 'PUT_BOT_LOG_CHANNEL_ID_HERE') return;
@@ -553,10 +553,11 @@ class Front {
 			atkCasualties = 0.13;
 			defCasualties = 0.07;
 
-			attacker.hp--;
 
 			if (defender.hp < defender.mhp)
 				defender.hp++;
+			else
+				attacker.hp--;
 		}
 
 		if (closeness <= 0.05) {
@@ -736,15 +737,15 @@ setInterval(async () => {
 				active: front.active
 			}));
 
-			                        saveObj.others = {
-                                started: client.gameStart[guild],
-                                yearStart: client.yearStart[guild],
-                                tankCost: client.tankCost[guild],
-                                tankUpkeep: client.tankUpkeep[guild],
-                                armyUpkeep: client.armyUpkeep[guild],
-                                minutesPerMonth: client.minutesPerMonth[guild],
-                                economicEvents: client.economicEvents[guild] || []
-                        };
+			saveObj.others = {
+				started: client.gameStart[guild],
+				yearStart: client.yearStart[guild],
+				tankCost: client.tankCost[guild],
+				tankUpkeep: client.tankUpkeep[guild],
+				armyUpkeep: client.armyUpkeep[guild],
+				minutesPerMonth: client.minutesPerMonth[guild],
+				economicEvents: client.economicEvents[guild] || []
+			};
 			fs.writeFileSync(
 				`./saves/${guild}.json`,
 				JSON.stringify(saveObj)
@@ -885,8 +886,8 @@ client.on('interactionCreate', async interaction => {
 
 		} else if (interaction.isButton() || interaction.isModalSubmit()) {
 			// This safely extracts the command name whether you used hyphens or underscores
-			const commandName = interaction.customId.includes('_') 
-				? interaction.customId.split('_')[0] 
+			const commandName = interaction.customId.includes('_')
+				? interaction.customId.split('_')[0]
 				: interaction.customId.split('-')[0];
 
 			const command = commands[commandName];
