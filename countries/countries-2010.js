@@ -1,5 +1,5 @@
 module.exports.countries = [
-    ['Soviet Union', 14000, 150, 35, 0, 'Major Superpowers', '<:flag_su:1574826362655613078>'],
+    ['Soviet Union', 14000, 150, 35, 0, 'Superpowers', '<:flag_su:1574826362655613078>'],
   
     ['Japan', 7500, 45, 8, 0, 'Major Powers', '🇯🇵'],
     ['France', 7000, 60, 12, 0, 'Major Powers', '🇫🇷'],
