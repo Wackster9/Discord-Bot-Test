@@ -139,7 +139,7 @@ module.exports.countries = [
     ['Guinea', 180, 2, 0, 0, 'Insignificant Powers', '🇬🇳'],
     ['Niger', 140, 7, 0, -5, 'Insignificant Powers', '🇳🇪'],
     ['Armenia', 180, 6, 0, 0, 'Insignificant Powers', '🇦🇲'],
-    ['Moldova', 220, 6, 0, 0, 'Insignificant Powers', '🇲🇩'],
+    ['Moldova', 600, 6, 0, 0, 'Insignificant Powers', '🇲🇩'],
     ['Congo', 160, 2, 0, 0, 'Insignificant Powers', '🇨🇬'],
     ['Tajikistan', 160, 3, 0, 0, 'Insignificant Powers', '🇹🇯'],
     ['Kyrgyzstan', 140, 1, 0, 0, 'Insignificant Powers', '🇰🇬'],
