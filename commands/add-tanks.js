@@ -28,6 +28,19 @@ module.exports.interaction = async (interaction, game) => {
     else
         front.defenderTanks[country.country] = (front.defenderTanks[country.country] || 0) + amount;
 
+    front.attackers.forEach(country => {
+        if (country.pid == '') {
+            console.log('AI nation ' + country.country + 'detected in Attackers.')
+            country.distributeToFronts(game);
+        }
+    });
+
+    front.defenders.forEach(country => {
+        if (country.pid == '') {
+            console.log('AI nation ' + country.country + 'detected in Defenders.')
+            country.distributeToFronts(game);
+        }
+    });
     const embed = new djs.EmbedBuilder()
         .setTimestamp()
         .setColor(settings.color)
