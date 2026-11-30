@@ -15,10 +15,14 @@ module.exports.interaction = async (interaction, game) => {
 		case 'army':
 			cost = (amount * settings.armyCost * 2) / 5;
 			resource = 'army';
+			if (country[army] - country[assignedArmy] < amount)
+				return interaction.editReply('You do not have enough unallocated army to sell.');
 			break;
 		case 'tank':
 			cost = (amount * interaction.client.tankCost[interaction.guild.id] * 2) / 5;
 			resource = 'tank';
+			if (country[tank] - country[assignedTank] < amount)
+				return interaction.editReply('You do not have enough unallocated tanks to sell.');
 			break;
 	}
 	if (country[resource] < amount) return interaction.editReply('You do not have enough resources to sell.');
@@ -40,7 +44,7 @@ module.exports.interaction = async (interaction, game) => {
 		);
 	await interaction.editReply({ embeds: [embed] });
 };
-module.exports.button = async interaction => {};
+module.exports.button = async interaction => { };
 module.exports.application_command = () => {
 	return new djs.SlashCommandBuilder()
 		.setName('sell')
