@@ -594,7 +594,7 @@ class Front {
 
 			country.army -= casualties;
 			country.assignedArmy -= casualties;
-			this.attackerArmies[country.country] -= casualties;
+			this.attackerArmies[country.country] = army - casualties;
 
 			atkLoses += casualties;
 		}
@@ -605,7 +605,7 @@ class Front {
 
 			country.army -= casualties;
 			country.assignedArmy -= casualties;
-			this.defenderArmies[country.country] -= casualties;
+			this.defenderArmies[country.country] = army - casualties;
 
 			defLoses += casualties;
 		}
