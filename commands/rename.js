@@ -14,13 +14,28 @@ module.exports.interaction = async (interaction, game) => {
 
 	for (i = 0; i < game.fronts.length; i++) {
 		for (j = 0; j < game.fronts[i].attackers.length; j++) {
-			if (game.fronts.attackers[j] === country)
-				game.fronts.attackers[j] = name;
+			if (game.fronts[i].attackers[j].country === country)
+				game.fronts[i].attackers[j].country = name;
 		}
 		for (j = 0; j < game.fronts[i].defenders.length; j++) {
-			if (game.fronts.defenders[j] === country)
-				game.fronts.defenders[j] = name;
+			if (game.fronts[i].defenders[j].country === country)
+				game.fronts[i].defenders[j].country = name;
 		}
+
+		const objects = [
+			game.fronts[i].attackerArmies,
+			game.fronts[i].defenderArmies,
+			game.fronts[i].attackerTanks,
+			game.fronts[i].defenderTanks
+		];
+
+		for (const obj of objects) {
+			if (Object.hasOwn(obj, country.country)) {
+				obj[name] = obj[country.country];
+				delete obj[country.country];
+			}
+		}
+		//idrk how this last part works
 	}
 	country.country = name;
 
