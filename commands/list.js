@@ -102,7 +102,7 @@ module.exports.application_command = () => {
 				.setDescription('The date to view (leave empty for current game)')
 				.setRequired(false)
 				.addChoices(
-					{ name: '1848', value: 'countries-1848.js' },
+					{ name: '1845', value: 'countries-1845.js' },
 					{ name: '1910', value: 'countries-1910.js' },
 					{ name: '1919', value: 'countries-1919.js' },
 					{ name: '1933', value: 'countries-1933.js' },
@@ -110,6 +110,8 @@ module.exports.application_command = () => {
 					{ name: '1947', value: 'countries-1947.js' },
 					{ name: '1962', value: 'countries-1962.js' },
 					{ name: '1985', value: 'countries-1985.js' },
+					{ name: '1999', value: 'countries-1999.js' },
+					{ name: '2010', value: 'countries-2010.js' },
 					{ name: '2013', value: 'countries-2013.js' },
 					{ name: '2020', value: 'countries-2020.js' }
 				)
